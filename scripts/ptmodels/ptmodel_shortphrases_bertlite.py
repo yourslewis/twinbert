@@ -12,10 +12,9 @@ import math, copy, time
 import collections
 import torch.optim as optim
 # from ptmodels.external.bertutils.data_utils.utils import AverageMeter
-from ptmodels.external.bertutils.pytorch_pretrained_bert.optimization import BertAdam as Adam, WarmupLinearSchedule
+from ptmodels.transformers_compat import BertAdam as Adam, WarmupLinearSchedule
 from ptmodels.external.lamboptimizer.lamb import Lamb
-from ptmodels.external.bertutils.pytorch_pretrained_bert.modeling import BertLayerNorm, BertEncoder
-from ptmodels.external.bertutils.pytorch_pretrained_bert.tokenization import BertTokenizer
+from ptmodels.transformers_compat import BertLayerNorm, BertEncoder, BertTokenizer
 from ptmodels.twinbert_simmodel import twinbert_simmodel
 
 l3ginst = l3g('./utilities/l3g.txt')

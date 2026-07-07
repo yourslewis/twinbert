@@ -10,9 +10,7 @@ from utilities.featureinstance import *
 from ptmodels.ptmodel_shortphrases_cdssm import ptmodel_shortphrases_cdssm
 from ptmodels.ptmodel_shortphrases_bertpretrain import ptmodel_shortphrases_bertpretrain
 from ptmodels.ptmodel_shortphrases_bertlite import ptmodel_shortphrases_bertlite
-from ptmodels.external.bertutils.pytorch_pretrained_bert.modeling import BertConfig
-from ptmodels.external.bertutils.pytorch_pretrained_bert import BertAdam as Adam
-from ptmodels.external.bertutils.pytorch_pretrained_bert.tokenization import BertTokenizer
+from ptmodels.transformers_compat import BertConfig, BertAdam as Adam, BertTokenizer
 import pickle
 
 berttokenizer = BertTokenizer(vocab_file='./utilities/uncased_eng_vocab.tsv')
@@ -233,6 +231,5 @@ class ptmodel_shortphrases_bertbasedfinetunedsimmodel(ptmodel):
         val_metric_pipe = self.datapipe(validation_data_subset, validation_labels_subset)
         
         return train_metric_pipe, val_metric_pipe
-
 
 
