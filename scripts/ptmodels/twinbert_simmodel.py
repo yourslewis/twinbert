@@ -6,7 +6,7 @@ import torch.nn.functional as fun
 from ptmodels.ptmodel import ptmodel
 import math, copy, time
 import collections
-from ptmodels.external.bertutils.pytorch_pretrained_bert.modeling import BertConfig, BertModel, BertLMPredictionHead, BertLayerNorm, BertEncoder, BertLMPredictionHeadIndependent
+from ptmodels.transformers_compat import BertConfig, BertModel, BertLMPredictionHead, BertLayerNorm, BertEncoder, BertLMPredictionHeadIndependent
 
 class clspooler(ptmodel):
     def __init__(self, global_config):

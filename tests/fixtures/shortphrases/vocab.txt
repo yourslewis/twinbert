@@ -1,0 +1,10 @@
+[PAD]
+[UNK]
+[CLS]
+[SEP]
+[MASK]
+hello
+world
+goodbye
+moon
+##s
