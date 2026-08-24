@@ -1,0 +1,31 @@
+name: ci
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          for r in requirements.txt requirements-dev.txt tests/requirements.txt; do
+            [ -f "$r" ] && pip install -r "$r"
+          done
+          pip install pytest
+
+      - name: Syntax check
+        run: python -m compileall -q .
+
+      - name: Pytest
+        run: pytest tests -v -q
